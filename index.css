@@ -1,0 +1,216 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BRIGHT BACKGROUND IMAGE SETUP */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', 'Segoe UI', system-ui, sans-serif;
+  background-image: url('https://images.unsplash.com/photo-1605246811037-7a815fa646e4?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+  position: relative;
+}
+
+/* Subtle overall background tint—keeps the image perfectly visible */
+.bg-blur-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 1;
+}
+
+/* TRUE GLASSMORPHISM CONTAINER (No white background) */
+.container {
+  position: relative;
+  z-index: 2;
+  /* Very transparent white to create the crystal-glass refraction */
+  background: rgba(255, 255, 255, 0.18); 
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 850px;
+  min-height: 520px;
+  border-radius: 24px;
+  overflow: hidden;
+  /* Semi-transparent borders make it pop out like real glass */
+  border: 1px solid rgba(255, 255, 255, 0.4); 
+  backdrop-filter: blur(25px) saturate(120%);
+  -webkit-backdrop-filter: blur(25px) saturate(120%);
+  box-shadow: 0 20px 50px rgba(92, 82, 74, 0.25);
+}
+
+/* LEFT COLUMN: INTERACTIVE FORM */
+#text {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px;
+}
+
+.brand-subtitle {
+  color: #4e4035;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 700;
+}
+
+h1 {
+  color: #1f1a16;
+  margin-bottom: 30px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  width: 100%;
+}
+
+/* LABELS */
+label {
+  display: block;
+  text-align: left;
+  color: #3b322b;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* GLASSMORPHIC INPUT FIELDS */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  outline: none;
+  color: #1f1a16;
+  font-size: 0.95rem;
+  font-family: sans-serif;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input::placeholder {
+  color: #6e6156;
+}
+
+input:focus {
+  border-color: #1f1a16;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* DYNAMIC NOTIFICATION FEEDBACKS */
+#greeting {
+  color: #5c4a3c;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+#agemessage {
+  color: #b05114;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* BUTTON LAYOUT */
+.btn-group {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+#gobtn {
+  background: #1f1a16; /* Strong dark contrast button */
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(31, 26, 22, 0.2);
+}
+
+#gobtn:hover {
+  background: #362e27;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31, 26, 22, 0.3);
+}
+
+#clearbtn {
+  background: rgba(255, 255, 255, 0.3);
+  color: #1f1a16;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#clearbtn:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* RIGHT COLUMN: PERFUME IMAGE CONTAINER */
+#image1 {
+  flex: 0.9;
+  display: block;
+  position: relative;
+}
+
+/* Merges the image softly into the glass form side */
+#image1::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.15), transparent 40%);
+  pointer-events: none;
+}
+
+#image1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= RESPONSIVE (MOBILE) ================= */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    max-width: 450px;
+  }
+
+  #image1 {
+    display: none;
+  }
+
+  #text {
+    padding: 40px 25px;
+  }
+}

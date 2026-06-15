@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Perfume Lounge - Discover Your Scent</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- This overlay tints the background image subtly without blocking it -->
+    <div class="bg-blur-overlay"></div>
+
+    <div class="container">
+      <!-- Left Column: Premium Glassmorphic Form Content -->
+      <div id="text">
+        <span class="brand-subtitle">Maison de L'Aura</span>
+        <h1>Find Your Signature✨</h1>
+
+        <form id="gateForm">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+            <p id="greeting"></p>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="age">Your Age:</label>
+            <input type="number" id="age" placeholder="Enter your age" required />
+            <p id="agemessage"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+          </div>
+
+          <!-- Action Buttons side-by-side -->
+          <div class="btn-group">
+            <button type="button" id="gobtn">Explore</button>
+            <button type="button" id="clearbtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Re-verified Premium Fragrance Image -->
+      <div id="image1">
+        <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80" alt="Luxury Perfume Bottle" />
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
